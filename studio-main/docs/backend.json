@@ -1,0 +1,346 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user's profile within the Nexus Teams application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserProfile entity."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address.",
+          "format": "email"
+        },
+        "name": {
+          "type": "string",
+          "description": "User's full name."
+        },
+        "skills": {
+          "type": "array",
+          "description": "List of user's skills.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "passion": {
+          "type": "string",
+          "description": "User's passion or professional interests."
+        },
+        "availability": {
+          "type": "string",
+          "description": "User's weekly availability."
+        },
+        "languages": {
+          "type": "array",
+          "description": "List of languages spoken by the user.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hackathonInterests": {
+          "type": "array",
+          "description": "List of hackathon interests of the user.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "socialLinks": {
+          "type": "array",
+          "description": "List of social media links.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pulseIndex": {
+          "type": "number",
+          "description": "A metric representing the user's engagement in the app."
+        },
+        "avatar": {
+          "type": "string",
+          "description": "URL for the user's avatar image."
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "name"
+      ]
+    },
+    "TeamProfile": {
+      "title": "TeamProfile",
+      "type": "object",
+      "description": "Represents a team's profile within the Nexus Teams application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the TeamProfile entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the project."
+        },
+        "projectDescription": {
+          "type": "string",
+          "description": "Description of the project."
+        },
+        "openRoles": {
+          "type": "array",
+          "description": "List of open roles in the team.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requiredSkills": {
+          "type": "array",
+          "description": "List of required skills for the team.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "creatorId": {
+          "type": "string",
+          "description": "The ID of the user who created the team."
+        },
+        "teamMemberIds": {
+          "type": "array",
+          "description": "References to UserProfiles. (Relationship: TeamProfile 1:N UserProfile)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "logo": {
+          "type": "string",
+          "description": "URL for the team's logo image."
+        },
+        "createdAt": {
+          "type": "object",
+          "properties": {
+            "seconds": {
+              "type": "number"
+            },
+            "nanoseconds": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "projectDescription",
+        "creatorId"
+      ]
+    },
+    "JoinRequest": {
+      "title": "JoinRequest",
+      "type": "object",
+      "description": "Represents a user's request to join a team.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the JoinRequest entity."
+        },
+        "teamId": {
+          "type": "string",
+          "description": "The ID of the team the user is requesting to join."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user requesting to join."
+        },
+        "userName": {
+          "type": "string",
+          "description": "The name of the user requesting to join."
+        },
+        "userAvatar": {
+          "type": "string",
+          "description": "The avatar of the user requesting to join."
+        },
+        "userEmail": {
+            "type": "string",
+            "description": "The email of the user requesting to join."
+        },
+        "role": {
+            "type": "string",
+            "description": "The role the applicant is applying for."
+        },
+        "skillsSummary": {
+            "type": "string",
+            "description": "A brief summary of the applicant's skills."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "approved",
+            "rejected"
+          ],
+          "description": "The status of the join request."
+        },
+        "createdAt": {
+          "type": "object",
+          "properties": {
+            "seconds": {
+              "type": "number"
+            },
+            "nanoseconds": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "teamId",
+        "userId",
+        "status",
+        "createdAt",
+        "role",
+        "skillsSummary",
+        "userEmail"
+      ]
+    },
+    "HackathonListing": {
+      "title": "HackathonListing",
+      "type": "object",
+      "description": "Represents a hackathon event listing.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the HackathonListing entity."
+        },
+        "eventName": {
+          "type": "string",
+          "description": "Name of the hackathon event."
+        },
+        "eventDetails": {
+          "type": "string",
+          "description": "Detailed description of the hackathon event."
+        },
+        "registrationLink": {
+          "type": "string",
+          "description": "Link to the registration page.",
+          "format": "uri"
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Start date and time of the hackathon.",
+          "format": "date-time"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "End date and time of the hackathon.",
+          "format": "date-time"
+        },
+        "logo": {
+          "type": "string",
+          "description": "Identifier for the hackathon's logo image."
+        }
+      },
+      "required": [
+        "id",
+        "eventName",
+        "eventDetails",
+        "registrationLink",
+        "startDate",
+        "endDate"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "type": "object",
+      "description": "Represents a chat message within a team.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ChatMessage entity."
+        },
+        "teamId": {
+          "type": "string",
+          "description": "Reference to TeamProfile. (Relationship: TeamProfile 1:N ChatMessage)"
+        },
+        "user": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "avatar": {
+              "type": "string"
+            }
+          }
+        },
+        "text": {
+          "type": "string",
+          "description": "Text content of the message."
+        },
+        "timestamp": {
+          "type": "object",
+          "properties": {
+            "seconds": {
+              "type": "number"
+            },
+            "nanoseconds": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "teamId",
+        "user",
+        "text",
+        "timestamp"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "google.com"
+    ]
+  },
+  "firestore": {
+    "collections": [
+      {
+        "name": "users",
+        "schema": {
+          "$ref": "#/entities/UserProfile"
+        }
+      },
+      {
+        "name": "teams",
+        "schema": {
+          "$ref": "#/entities/TeamProfile"
+        },
+        "collections": [
+          {
+            "name": "messages",
+            "schema": {
+              "$ref": "#/entities/ChatMessage"
+            }
+          }
+        ]
+      },
+      {
+        "name": "hackathons",
+        "schema": {
+          "$ref": "#/entities/HackathonListing"
+        }
+      },
+      {
+        "name": "joinRequests",
+        "schema": {
+          "$ref": "#/entities/JoinRequest"
+        }
+      }
+    ]
+  }
+}
